@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+:root {
+  /* Premium Deep Blue/Purple Palette */
+  --background-rgb: 10, 10, 26;
+  /* Very dark blue/black */
+  --foreground-rgb: 240, 240, 255;
+  /* Off-white */
+
+  --primary-rgb: 124, 58, 237;
+  /* Violet-600 */
+  --secondary-rgb: 59, 130, 246;
+  /* Blue-500 */
+  --accent-rgb: 14, 165, 233;
+  /* Sky-500 */
+
+  --card-bg-rgb: 30, 41, 59;
+  /* Slate-800 */
+  --glass-border-rgb: 255, 255, 255;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: radial-gradient(circle at top center,
+      rgb(20, 20, 50) 0%,
+      rgb(var(--background-rgb)) 60%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .glass-panel {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-xl;
+  }
+
+  .glass-button {
+    @apply bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/10 transition-all duration-300;
+  }
+
+  .gold-gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-amber-200 to-yellow-500;
+  }
+
+  .premium-gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Animations */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 5px rgb(124, 58, 237, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 20px rgb(124, 58, 237, 0.6);
+  }
+
+  100% {
+    box-shadow: 0 0 5px rgb(124, 58, 237, 0.2);
+  }
+}
+
+.animate-glow {
+  animation: glow 3s ease-in-out infinite;
+}
